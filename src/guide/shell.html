@@ -411,6 +411,13 @@ body { background: var(--gd-ground); color: var(--gd-ink); font-family: var(--fo
       else if (open) { var d = document.createElement('div'); d.className = 'mco-slide__body'; d.innerHTML = '<section class="mco-dcard"><h3 class="mco-dcard__title">أبرز عوامل النجاح</h3><div class="mco-dcard__body"><p class="mco-xtext__text">تحقيق التكامل بين الجهات المشاركة، ووضوح الرسائل الرئيسية، والالتزام بالجدول الزمني المعتمد للأنشطة.</p></div></section>'; card.appendChild(d); }
     });
   });
+  document.querySelectorAll('.mco-exec__toggle').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var box = b.closest('.mco-exec'), open = !box.classList.contains('is-open'), items = box.querySelector('.mco-exec__items');
+      box.classList.toggle('is-open', open); b.setAttribute('aria-expanded', open); b.setAttribute('aria-label', open ? 'طي' : 'توسيع');
+      b.querySelector('.mco-icon').classList.toggle('mco-rot', open); if (items) items.hidden = !open;
+    });
+  });
   document.querySelectorAll('[data-gal]').forEach(function (b) {
     b.addEventListener('click', function () { var t = b.parentElement.querySelector('.mco-gallery__track'); t.scrollBy({ left: 300 * Number(b.getAttribute('data-gal')) * (getComputedStyle(t).direction === 'rtl' ? 1 : -1), behavior: 'smooth' }); });
   });

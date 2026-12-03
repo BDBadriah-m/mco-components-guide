@@ -411,7 +411,13 @@
   "استقبال": "Reception",
   "نشاط آخر": "Other activity",
   "زيارة": "Visit",
-  "IsDisabled = True": "IsDisabled = True"
+  "IsDisabled = True": "IsDisabled = True",
+  "اسم العنصر التنفيذي": "Executive element name",
+  "الشرائح المستهدفة": "Target segments",
+  "أبرز الشخصيات والجهات المؤثرة ضمن الشريحة": "Key influential figures and entities in the segment",
+  "أبرز الأنشطة المحتملة": "Key potential activities",
+  "رسائل التواصل الرئيسية": "Key communication messages",
+  "من أبرز التحديات والمخاطر المحتملة: تفاوت مستوى الوعي بين الشرائح المستهدفة، ووجود معلومات غير دقيقة في بعض القنوات الإعلامية، ومحدودية التنسيق بين بعض الجهات ذات العلاقة.": "Key potential challenges and risks: uneven awareness across target segments, inaccurate information in some media channels, and limited coordination among some related entities."
  },
  "prefix": {
   "من أبرز التحديات والمخاطر المحتملة": "Key challenges and risks include: varying awareness across target segments, inaccurate information in some media channels, limited coordination between some related entities, and changes in the external environment that may affect the timing and priority of messages. Key challenges and risks include: varying awareness across target segments, inaccurate information in some media channels, limited coordination between some related entities, and changes in the external environment that may affect the timing and priority of messages. Key challenges and risks include: varying awareness across target segments, inaccurate information in some media channels, limited coordination between some related entities, and changes in the external environment that may affect the timing and priority of messages. Key challenges and risks include: varying awareness across target segments, inaccurate information in some media channels, limited coordination between some related entities, and changes in the external environment that may affect the timing and priority of messages. ",
