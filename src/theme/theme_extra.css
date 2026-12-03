@@ -185,21 +185,6 @@ span.mco-icon, div.mco-icon, i.mco-icon {
 .mco-stat__value { align-self: flex-start; white-space: nowrap; font-size: 32px; line-height: 44px; font-weight: 700; color: var(--brand-secondary); }
 .mco-stat--sm .mco-stat__value { font-size: 24px; line-height: 36px; }
 
-/* 9.3 بطاقة الملخص — MCO_SummaryCard («Frame 1820548567» 467:12414) */
-.mco-summary { display: flex; align-items: center; gap: var(--space-24); padding: var(--space-32) 53px var(--space-32) var(--space-24); background: linear-gradient(90deg, var(--brand-shade-20), var(--brand-shade-40)); border: 1px solid var(--brand-shade-40); border-radius: var(--radius-sm); box-shadow: 0 0 3px #00000005, 0 2px 2px #00000014; }
-.mco-summary__main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: var(--space-24); }
-.mco-summary__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-12) 36px; }
-.mco-summary__title { margin: 0; font-size: 24px; line-height: 36px; font-weight: 700; color: var(--brand-secondary); }
-.mco-summary__stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-16); max-width: 820px; }
-.mco-summary__actions { display: flex; flex-wrap: wrap; gap: var(--space-12); margin-top: 7px; }
-.mco-summary__actions .btn { height: 32px; min-height: 32px; padding: var(--space-8); gap: var(--space-8); border-radius: var(--radius-button-sm); font-size: 14px; line-height: 20px; font-weight: 700; }
-.mco-summary__actions .btn:not(.btn-primary) { background: transparent; border-color: var(--brand-light); color: var(--brand-default); }
-.mco-summary__actions .btn:not(.btn-primary):hover { background: var(--bg-main); color: var(--brand-secondary); }
-.mco-summary__actions .btn-primary { background: var(--brand-default); border-color: var(--brand-default); color: var(--bg-main); }
-.mco-summary__actions .btn .mco-icon { width: 20px; height: 20px; }
-.mco-summary__art { flex: none; width: 227px; max-width: 30%; height: auto; }
-@media (max-width: 960px) { .mco-summary { flex-direction: column-reverse; align-items: stretch; padding: var(--space-24); } .mco-summary__art { align-self: center; } .mco-summary__stats { grid-template-columns: minmax(0, 1fr); } }
-
 /* 9.4 البطاقة المنسدلة — MCO_SlideCard («card slider» 424:7023) */
 .mco-slide { position: relative; overflow: hidden; background: linear-gradient(90deg, var(--bg-element), var(--brand-shade-20)); border: 1px solid var(--brand-shade-40); border-radius: 13px; box-shadow: var(--shadow-s); }
 .mco-slide::before { content: ""; display: block; height: 4px; background: linear-gradient(90deg, var(--brand-default), var(--brand-primary)); }
@@ -875,7 +860,6 @@ button.mco-avatar { cursor: pointer; } button.mco-avatar:hover { background: var
 .mco-pfooter__size .mco-icon { left: auto; inset-inline-end: var(--space-12); }
 .mco-side__item.is-active:not(.mco-side__item--sub)::before, .app-menu-links a.active::before { border-radius: 0; border-start-end-radius: var(--radius-sm); border-end-end-radius: var(--radius-sm); }
 .mco-stat { padding: 16px 0 8px; padding-inline: 19px var(--space-16); }
-.mco-summary { padding: var(--space-32) 0; padding-inline: 53px var(--space-24); }
 .mco-addbanner { padding: var(--space-16) 0; padding-inline: 29px 44px; }
 .mco-step { padding: var(--space-8) 0; padding-inline: var(--space-16) 32px; }
 .mco-step--final, .mco-step:last-child:not(:first-child) { padding-inline-end: var(--space-16); }
@@ -885,7 +869,6 @@ button.mco-avatar { cursor: pointer; } button.mco-avatar:hover { background: var
 .is-rtl { --mco-ga: 90deg; --mco-ex: 0%; --mco-dir: -1; }
 [dir="ltr"] { --mco-ga: 270deg; --mco-ex: 100%; --mco-dir: 1; } [dir="rtl"] { --mco-ga: 90deg; --mco-ex: 0%; --mco-dir: -1; }
 .mco-tabs-main .osui-tabs__header-item.osui-tabs--is-active { background: linear-gradient(var(--mco-ga), var(--color-action-selected), var(--color-action-primary-default)); }
-.mco-summary { background: linear-gradient(var(--mco-ga), var(--color-bg-brand-subtle), var(--color-bg-brand-hover)); }
 
 /* 10.3 مؤشر الخطوات في LTR: رأس السهم يمين والتجويف يسار */
 :is(body:not(.is-rtl):not(.mco-guide), [dir="ltr"]) .mco-step { clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 18px 50%); }
