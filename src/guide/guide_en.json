@@ -29,7 +29,6 @@
   "رابط العلم من مجموعة Flags (120×80)": "Flag URL from the Flags set (120×80)",
   "شعار الوزارة بدل العلم": "Ministry logo instead of the flag",
   "بطاقة الرقم": "Stat tile",
-  "رقم أو تاريخ بارز مع عنوانه وأيقونة في مربع متدرّج، داخل بطاقة الملخص أو أي لوحة أرقام.": "A prominent number or date with its label and an icon in a gradient square, inside the summary card or any stats panel.",
   "الرقم أو التاريخ": "The number or date",
   "اسم أيقونة": "Icon name",
   "default: رقم 32px · sm: 24px للتواريخ": "default: 32px number · sm: 24px for dates",
@@ -274,12 +273,6 @@
   "إضافة المزيد": "Add more",
   "شريط بثلاث حالات: لا يوجد عناصر بعد، أو بعد الإضافة، أو رابط.": "A bar with three states: no items yet, after adding, or a link.",
   "empty: زر أساسي · added: خلفية bg-soft وزر ثانوي · link: رابط": "empty: primary button · added: bg-soft background and secondary button · link: link",
-  "بطاقة الملخص": "Summary card",
-  "رأس صفحة السجل: العنوان والحالة، وثلاثة أرقام رئيسية، وأزرار الانتقال لأقسامه، مع رسم توضيحي.": "The record page header: title and status, three key numbers, and buttons to jump to its sections, with an illustration.",
-  "الرسم التوضيحي في Figma (العقدة 467:12108)؛ يُصدَّر SVG ويُرفع في Resources.": "The illustration is in Figma (node 467:12108); export it as SVG and upload it to Resources.",
-  "Figma سمّى الإطار «Frame 1820548567»، والاسم المقترح هنا MCO_SummaryCard.": "Figma names the frame “Frame 1820548567”; the proposed name here is MCO_SummaryCard.",
-  "الأزرار داخل mco-summary__actions تأخذ مقاس Small من Figma تلقائياً: ارتفاع 32px وزوايا 6px ونص 14px. الثانوية بحد brand-light ونص brand-default وبدون خلفية.": "Buttons inside mco-summary__actions take Figma's Small size automatically: 32px high, 6px corners and 14px text. Secondary ones have a brand-light border, brand-default text and no background.",
-  "أيقونات الأزرار في Figma كلها user (مكان مؤقت)؛ المقترح: task-square للأهداف، global لأولويات الدول، calendar للتقويم.": "Button icons in Figma are all user (placeholder); suggested: task-square for goals, global for country priorities, calendar for the calendar.",
   "الرسم التوضيحي (اختياري)": "Illustration (optional)",
   "3 من MCO_StatTile": "3 × MCO_StatTile",
   "زر رئيسي \"btn btn-primary\" وأزرار \"btn\" (Small 32px)، في كل زر MCO_Icon بحجم 20 قبل النص": "Main button \"btn btn-primary\" and \"btn\" buttons (Small 32px), each with a size-20 MCO_Icon before the text",
@@ -531,7 +524,8 @@
   "في Figma هو نوع «executive element» من مكوّن «details card»، ويُستخدم في قسم «العناصر التنفيذية» بتفاصيل الهدف داخل البطاقة المنسدلة (MCO_SlideCard).": "In Figma it is the «executive element» variant of the «details card» component. It is used in the «Executive elements» section of the goal details inside the slide card (MCO_SlideCard).",
   "مطوي": "Collapsed",
   "مفتوح": "Open",
-  "كل عنصر تنفيذي في صندوق مستقل، والصناديق تحت بعض بمسافة 16px (Container بكلاس mco-exec-group).": "Each executive element sits in its own box; boxes stack with a 16px gap (Container with class mco-exec-group)."
+  "كل عنصر تنفيذي في صندوق مستقل، والصناديق تحت بعض بمسافة 16px (Container بكلاس mco-exec-group).": "Each executive element sits in its own box; boxes stack with a 16px gap (Container with class mco-exec-group).",
+  "رقم أو تاريخ بارز مع عنوانه وأيقونة في مربع متدرّج، داخل أي لوحة أرقام.": "A prominent number or date with its label and an icon in a gradient square, inside any stats panel."
  },
  "tree": {
   "Expression :: \"mco-icon mco-i-\" + Name + \" mco-size-\" + Size + If(IsFlipped, \" mco-flip\", \"\") + \" \" + ExtraClass :: Value = \"\" · aria-hidden = If(AriaLabel = \"\", \"true\", \"false\") · role = \"img\" و aria-label = AriaLabel عند وجوده": "Expression :: \"mco-icon mco-i-\" + Name + \" mco-size-\" + Size + If(IsFlipped, \" mco-flip\", \"\") + \" \" + ExtraClass :: Value = \"\" · aria-hidden = If(AriaLabel = \"\", \"true\", \"false\") · role = \"img\" and aria-label = AriaLabel when set",

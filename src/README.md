@@ -72,7 +72,7 @@ python build_guide.py      # ← ../guide/index.html
 
 ## مكوّنات أُضيفت مباشرة من Figma
 
-القسم 9 من الثيم (أكتوبر 2026) مأخوذ من ملف Figma مباشرة، وما مرّ بنظام التصميم بعد: MCO_StatTile، والتبويبات الرئيسية، وMCO_UserCard، وMCO_SummaryCard، وMCO_SlideCard، وMCO_DetailsCard، وMCO_ExpandableText، وMCO_Gallery، وMCO_PersonCard، وMCO_AddBanner، وMCO_FormSection، وMCO_EmptyState، وMCO_Footer، وMCO_RecordCard، وMCO_Loader (9.15: الشعار كـ mask، وتوكنا التدرّج color-bg-loader-start وcolor-bg-loader-end مضافة لملف التوكنز ولمتغيرات Figma). فيه تدرّجات وظلال جديدة مكتوبة كقيم ثابتة، ويستاهل تُضاف كتوكنز في نظام التصميم في المزامنة الجاية. في `guide/data.py` كل مكوّن منها عليه `figma` = رقم العقدة، و`NEW` يحدد شارة «جديد».
+القسم 9 من الثيم (أكتوبر 2026) مأخوذ من ملف Figma مباشرة، وما مرّ بنظام التصميم بعد: MCO_StatTile، والتبويبات الرئيسية، وMCO_UserCard، وMCO_SlideCard، وMCO_DetailsCard، وMCO_ExpandableText، وMCO_Gallery، وMCO_PersonCard، وMCO_AddBanner، وMCO_FormSection، وMCO_EmptyState، وMCO_Footer، وMCO_RecordCard، وMCO_Loader (9.15: الشعار كـ mask، وتوكنا التدرّج color-bg-loader-start وcolor-bg-loader-end مضافة لملف التوكنز ولمتغيرات Figma). فيه تدرّجات وظلال جديدة مكتوبة كقيم ثابتة، ويستاهل تُضاف كتوكنز في نظام التصميم في المزامنة الجاية. في `guide/data.py` كل مكوّن منها عليه `figma` = رقم العقدة، و`NEW` يحدد شارة «جديد».
 
 ## أخطاء وقعنا فيها، لا تتكرر
 

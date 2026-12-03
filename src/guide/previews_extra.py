@@ -12,7 +12,6 @@ def _data(name, mime='image/png'):
 
 def build(I):
     emblem = _data('emblem.png')
-    art = _data('plan-illustration.png')
     P = {}
 
     def stat(icon, label, value, sm=False):
@@ -25,7 +24,7 @@ def build(I):
                    '<div class="pv-stack" style="align-items:center"><span class="pv-k">sm</span>%s</div>'
                    '<div class="pv-stack" style="align-items:center"><span class="pv-k">default</span>%s</div>'
                    '<div class="pv-stack" style="align-items:center"><span class="pv-k">lg · صفحة كاملة</span><div style="display:flex;flex-direction:column;align-items:center;gap:var(--space-24)">%s<p class="mco-loader-page__label">جارٍ التحميل</p></div></div></div>') % (ld(' mco-loader--sm'), ld(''), ld(' mco-loader--lg'))
-    P['STAT'] = '<div class="mco-summary__stats">%s</div>' % stats3
+    P['STAT'] = '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:820px">%s</div>' % stats3
 
     tabs = lambda items, act: '<div class="osui-tabs osui-tabs--is-horizontal mco-tabs-main"><div class="osui-tabs__header pv-tabs" role="tablist">%s</div></div>' % ''.join(
         '<button type="button" role="tab" class="osui-tabs__header-item%s" aria-selected="%s">%s<span>%s</span></button>' % (
@@ -51,14 +50,6 @@ def build(I):
             ' is-collapsed' if collapsed else '', emblem, lis, usercard, 'false' if collapsed else 'true', 'فتح القائمة' if collapsed else 'طي القائمة', I('collapse-menu' if collapsed else 'expand-menu', 24))
     P['SIDEMENU2'] = '<div class="pv-row pv-top">%s%s</div>' % (side(False), side(True))
     P['SIDEONE'] = side(False)
-
-    P['SUMMARY'] = ('<div class="mco-summary"><div class="mco-summary__main"><div class="mco-summary__head"><h2 class="mco-summary__title">الخطة السنوية لعام 2026</h2>'
-                    '<span class="mco-status mco-status--success"><span class="mco-status__dot" aria-hidden="true"></span>معتمدة</span></div>'
-                    '<div class="mco-summary__stats">%s</div><div class="mco-summary__actions">'
-                    '<button class="btn btn-primary btn-small">%s<span>الأهداف الاستراتيجية</span></button>'
-                    '<button class="btn btn-small">%s<span>أولويات الدول</span></button>'
-                    '<button class="btn btn-small">%s<span>عرض التقويم</span></button></div></div>'
-                    '<img class="mco-summary__art" src="%s" alt=""></div>') % (stats3, I('task-square', 20), I('global', 20), I('calendar', 20), art)
 
     def field(icon, label, value):
         return ('<div class="mco-slide__field"><div class="mco-slide__tile">%s</div><div class="mco-slide__text"><span class="mco-slide__label">%s</span>'

@@ -16,7 +16,7 @@ SECTIONS = [
   {'title': 'النماذج', 'items': ['fsection', 'empty']},
   {'title': 'الرسائل والنوافذ', 'items': ['toast', 'popup', 'formpopup', 'dialog', 'loader']},
   {'title': 'عرض البيانات', 'items': ['table', 'tactions', 'filterbar', 'pfooter', 'mcard', 'info', 'points', 'quarters', 'tchart', 'timeline', 'addmore']},
-  {'title': 'عرض التفاصيل للقراءة فقط', 'items': ['dhead', 'summary', 'cardhead', 'record', 'activity', 'actrow', 'program', 'file', 'reportrow', 'slide', 'dcard', 'exec', 'xtext', 'gallery', 'person', 'addbanner']},
+  {'title': 'عرض التفاصيل للقراءة فقط', 'items': ['dhead', 'cardhead', 'record', 'activity', 'actrow', 'program', 'file', 'reportrow', 'slide', 'dcard', 'exec', 'xtext', 'gallery', 'person', 'addbanner']},
   {'title': 'صفحة الخدمة', 'items': ['svchero', 'svcsteps', 'phase', 'svcpage']},
   {'title': 'الخطة السنوية', 'items': ['planhero', 'svccard']},
  ]},
@@ -985,10 +985,10 @@ C['svccard'] = dict(name='بطاقة الخدمة', mco='MCO_ServiceCard', kind=
  notes=['بطاقتان جنب بعض: Container بكلاس mco-svcgrid (عمودان، وعمود واحد تحت 900px).', 'حالة المرور يرسمها الثيم على البطاقة كاملة، وIsDisabled يلغيها.', 'زر «إضافة …»: أيقونة add قبل النص. زر ينقل لصفحة ثانية مثل «عرض التقارير»: ShowCtaIcon = False وShowArrow = True.'],
  preview='SVCCARD')
 
-NEW = {'exec', 'tag', 'tactions', 'actrow', 'program', 'reportrow', 'svccard', 'planhero', 'herobtn', 'tchart', 'fsection', 'ifield', 'svchero', 'svcsteps', 'phase', 'svcpage', 'dialog', 'csteps', 'avatar', 'ifield', 'datetile', 'fact', 'cardhead', 'activity', 'file', 'dhead', 'loader', 'footer', 'fsection', 'empty', 'record', 'stat', 'maintabs', 'usercard', 'summary', 'slide', 'dcard', 'xtext', 'gallery', 'person', 'addbanner'}
+NEW = {'exec', 'tag', 'tactions', 'actrow', 'program', 'reportrow', 'svccard', 'planhero', 'herobtn', 'tchart', 'fsection', 'ifield', 'svchero', 'svcsteps', 'phase', 'svcpage', 'dialog', 'csteps', 'avatar', 'ifield', 'datetile', 'fact', 'cardhead', 'activity', 'file', 'dhead', 'loader', 'footer', 'fsection', 'empty', 'record', 'stat', 'maintabs', 'usercard', 'slide', 'dcard', 'xtext', 'gallery', 'person', 'addbanner'}
 
 C['stat'] = dict(name='بطاقة الرقم', mco='MCO_StatTile', kind=BLOCK, figma='467:12414',
- summary='رقم أو تاريخ بارز مع عنوانه وأيقونة في مربع متدرّج، داخل بطاقة الملخص أو أي لوحة أرقام.',
+ summary='رقم أو تاريخ بارز مع عنوانه وأيقونة في مربع متدرّج، داخل أي لوحة أرقام.',
  inputs=[('Label', 'Text', ''), ('Value', 'Text', 'الرقم أو التاريخ'), ('Icon', 'Text', 'اسم أيقونة'), ('Size', 'Text = "default"', 'default: رقم 32px · sm: 24px للتواريخ')],
  tree='''MCO_StatTile :: — :: Block
   Container :: "mco-stat" + If(Size = "sm", " mco-stat--sm", "") + " " + ExtraClass
@@ -1033,28 +1033,6 @@ C['usercard'] = dict(name='بطاقة المستخدم', mco='MCO_UserCard', kin
         Text :: — :: "خروج"''',
  notes=['يوضع في Placeholder ‏Footer داخل MCO_SideMenu، ويختفي تلقائياً لما تكون القائمة مطوية.'],
  preview='USERCARD')
-
-C['summary'] = dict(name='بطاقة الملخص', mco='MCO_SummaryCard', kind=BLOCK, figma='467:12414',
- summary='رأس صفحة السجل: العنوان والحالة، وثلاثة أرقام رئيسية، وأزرار الانتقال لأقسامه، مع رسم توضيحي.',
- inputs=[('Title', 'Text', ''), ('Status', 'MCO_Status Identifier', ''), ('StatusLabel', 'Text', ''), ('ImageURL', 'Text', 'الرسم التوضيحي (اختياري)')],
- placeholders=[('Stats', '3 من MCO_StatTile'), ('Actions', 'زر رئيسي "btn btn-primary" وأزرار "btn" (Small 32px)، في كل زر MCO_Icon بحجم 20 قبل النص')],
- tree='''MCO_SummaryCard :: — :: Block
-  Container :: "mco-summary " + ExtraClass
-    Container :: mco-summary__main
-      Container :: mco-summary__head
-        HTML Element (h2) :: mco-summary__title
-          Expression :: — :: Value = Title
-        MCO_StatusBadge :: — :: Status = Status · Label = StatusLabel
-      Container :: mco-summary__stats
-        Placeholder :: — :: Stats
-      Container :: mco-summary__actions
-        Placeholder :: — :: Actions
-    If :: — :: ImageURL <> ""
-      Image :: mco-summary__art :: URL = ImageURL · Alt = ""''',
- notes=['الرسم التوضيحي في Figma (العقدة 467:12108)؛ يُصدَّر SVG ويُرفع في Resources.', 'Figma سمّى الإطار «Frame 1820548567»، والاسم المقترح هنا MCO_SummaryCard.',
-        'الأزرار داخل mco-summary__actions تأخذ مقاس Small من Figma تلقائياً: ارتفاع 32px وزوايا 6px ونص 14px. الثانوية بحد brand-light ونص brand-default وبدون خلفية.',
-        'أيقونات الأزرار في Figma كلها user (مكان مؤقت)؛ المقترح: task-square للأهداف، global لأولويات الدول، calendar للتقويم.'],
- preview='SUMMARY')
 
 C['slide'] = dict(name='البطاقة المنسدلة', mco='MCO_SlideCard', kind=BLOCK, figma='424:7023',
  summary='بطاقة سجل بحقل أو حقلين بارزين وأدوات تعديل وحذف، وتنسدل لتعرض بطاقات التفاصيل تحتها.',
