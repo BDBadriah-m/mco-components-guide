@@ -2568,6 +2568,22 @@ button.mco-avatar { cursor: pointer; } button.mco-avatar:hover { background: var
   .mco-actrow, .mco-program, .mco-reportrow { flex-wrap: wrap; } .mco-actrow__divider { display: none; } .mco-actrow .mco-kv { flex-basis: 40%; }
   .mco-svcgrid { grid-template-columns: minmax(0, 1fr); } .mco-svccard { flex-wrap: wrap; } .mco-svccard__cta { order: 3; align-self: auto; } }
 
+/* 11.27 العنصر التنفيذي — MCO_ExecutiveElement («details card» · executive element 705:7522، والمطوي 709:7860) */
+.mco-exec { display: flex; flex-direction: column; gap: var(--space-40); padding: var(--space-16); background: var(--color-bg-surface); border: 1px solid var(--color-border-strong); border-radius: var(--radius-md); }
+.mco-exec__head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); padding-bottom: var(--space-16); border-bottom: 1px solid var(--color-border-default); }
+.mco-exec__title { margin: 0; min-width: 0; font-size: 20px; line-height: 32px; font-weight: 700; color: var(--color-text-link); }
+.mco-exec__toggle { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: var(--color-bg-brand-subtle); color: var(--color-blue-500); cursor: pointer; }
+.mco-exec__toggle:hover { background: var(--color-bg-brand-soft); }
+.mco-exec__toggle:focus-visible { outline: 2px solid var(--color-border-focus); outline-offset: 2px; }
+.mco-exec__items { display: flex; flex-direction: column; gap: var(--space-24); margin: 0; padding: 0; }
+.mco-exec__item { display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16) var(--space-32); background: var(--color-bg-surface); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); box-shadow: 0 1px 14px #00000005; }
+.mco-exec__item-title { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 20px; line-height: 32px; font-weight: 700; color: var(--color-text-brand); }
+.mco-exec__item-title::before { content: ""; flex: none; width: 4px; height: 30px; border-radius: 2px; background: var(--color-border-brand); }
+.mco-exec__item-text { margin: 0; font-size: 14px; line-height: 20px; color: var(--color-text-tertiary); text-align: justify; white-space: pre-line; }
+.mco-exec:not(.is-open) .mco-exec__items { display: none; }
+.mco-exec-group { display: flex; flex-direction: column; gap: var(--space-16); }
+@media (max-width: 900px) { .mco-exec__item { padding: var(--space-16); } }
+
 /* ===========================================================================
    10. دعم الإنجليزي (LTR)
    القاعدة: العربي يضيف OutSystems كلاس is-rtl على body، والإنجليزي بدونه.

@@ -352,4 +352,16 @@ def build(I):
     s2 = svc('document-text', 'التقارير', 'يمكنك الاطلاع على التقارير المضافة والأنشطة التي بحاجة إلى إضافة تقرير', tag('warning', '3 بانتظار التقرير', True) + tag('success', '5 تقارير مرفوعة', True), 'عرض التقارير', go=True)
     s3 = svc('add', 'إضافة أنشطة تواصل', 'يمكنك إضافة نشاط من نوع زيارة، استقبال، نشاط آخر إلى الخطة', tag('neutral', 'زيارة'), 'إضافة نشاط', ' is-disabled')
     P['SVCCARD'] = '<div class="pv-stack"><div class="mco-svcgrid">%s%s</div><span class="pv-k">IsDisabled = True</span><div class="mco-svcgrid">%s</div></div>' % (s1, s2, s3)
+
+    # 11.27 العنصر التنفيذي («details card» · executive element 705:7522)
+    ex_txt = ('من أبرز التحديات والمخاطر المحتملة: تفاوت مستوى الوعي بين الشرائح المستهدفة، ووجود معلومات غير دقيقة في بعض القنوات الإعلامية، '
+              'ومحدودية التنسيق بين بعض الجهات ذات العلاقة.')
+    def exec_box(title, items, open_=True):
+        its = ''.join('<article class="mco-exec__item" role="listitem"><h4 class="mco-exec__item-title">%s</h4><p class="mco-exec__item-text">%s</p></article>' % (t, ex_txt) for t in items)
+        return ('<section class="mco-exec%s" aria-label="%s"><div class="mco-exec__head"><h3 class="mco-exec__title">%s</h3>'
+                '<button type="button" class="mco-exec__toggle" aria-expanded="%s" aria-label="%s">%s</button></div>'
+                '<div class="mco-exec__items" role="list"%s>%s</div></section>') % (
+            ' is-open' if open_ else '', title, title, 'true' if open_ else 'false', 'طي' if open_ else 'توسيع', I('chevron-down', 16, 'mco-rot' if open_ else ''), '' if open_ else ' hidden', its)
+    ex_items = ['الشرائح المستهدفة', 'أبرز الشخصيات والجهات المؤثرة ضمن الشريحة', 'أبرز الأنشطة المحتملة', 'رسائل التواصل الرئيسية']
+    P['EXEC'] = '<div class="mco-exec-group">%s%s</div>' % (exec_box('اسم العنصر التنفيذي', ex_items), exec_box('اسم العنصر التنفيذي', ex_items, False))
     return P

@@ -16,7 +16,7 @@ SECTIONS = [
   {'title': 'النماذج', 'items': ['fsection', 'empty']},
   {'title': 'الرسائل والنوافذ', 'items': ['toast', 'popup', 'formpopup', 'dialog', 'loader']},
   {'title': 'عرض البيانات', 'items': ['table', 'tactions', 'filterbar', 'pfooter', 'mcard', 'info', 'points', 'quarters', 'tchart', 'timeline', 'addmore']},
-  {'title': 'عرض التفاصيل للقراءة فقط', 'items': ['dhead', 'summary', 'cardhead', 'record', 'activity', 'actrow', 'program', 'file', 'reportrow', 'slide', 'dcard', 'xtext', 'gallery', 'person', 'addbanner']},
+  {'title': 'عرض التفاصيل للقراءة فقط', 'items': ['dhead', 'summary', 'cardhead', 'record', 'activity', 'actrow', 'program', 'file', 'reportrow', 'slide', 'dcard', 'exec', 'xtext', 'gallery', 'person', 'addbanner']},
   {'title': 'صفحة الخدمة', 'items': ['svchero', 'svcsteps', 'phase', 'svcpage']},
   {'title': 'الخطة السنوية', 'items': ['planhero', 'svccard']},
  ]},
@@ -985,7 +985,7 @@ C['svccard'] = dict(name='بطاقة الخدمة', mco='MCO_ServiceCard', kind=
  notes=['بطاقتان جنب بعض: Container بكلاس mco-svcgrid (عمودان، وعمود واحد تحت 900px).', 'حالة المرور يرسمها الثيم على البطاقة كاملة، وIsDisabled يلغيها.', 'زر «إضافة …»: أيقونة add قبل النص. زر ينقل لصفحة ثانية مثل «عرض التقارير»: ShowCtaIcon = False وShowArrow = True.'],
  preview='SVCCARD')
 
-NEW = {'tag', 'tactions', 'actrow', 'program', 'reportrow', 'svccard', 'planhero', 'herobtn', 'tchart', 'fsection', 'ifield', 'svchero', 'svcsteps', 'phase', 'svcpage', 'dialog', 'csteps', 'avatar', 'ifield', 'datetile', 'fact', 'cardhead', 'activity', 'file', 'dhead', 'loader', 'footer', 'fsection', 'empty', 'record', 'stat', 'maintabs', 'usercard', 'summary', 'slide', 'dcard', 'xtext', 'gallery', 'person', 'addbanner'}
+NEW = {'exec', 'tag', 'tactions', 'actrow', 'program', 'reportrow', 'svccard', 'planhero', 'herobtn', 'tchart', 'fsection', 'ifield', 'svchero', 'svcsteps', 'phase', 'svcpage', 'dialog', 'csteps', 'avatar', 'ifield', 'datetile', 'fact', 'cardhead', 'activity', 'file', 'dhead', 'loader', 'footer', 'fsection', 'empty', 'record', 'stat', 'maintabs', 'usercard', 'summary', 'slide', 'dcard', 'xtext', 'gallery', 'person', 'addbanner'}
 
 C['stat'] = dict(name='بطاقة الرقم', mco='MCO_StatTile', kind=BLOCK, figma='467:12414',
  summary='رقم أو تاريخ بارز مع عنوانه وأيقونة في مربع متدرّج، داخل بطاقة الملخص أو أي لوحة أرقام.',
@@ -1109,6 +1109,31 @@ C['dcard'] = dict(name='بطاقة التفاصيل', mco='MCO_DetailsCard', kin
       Placeholder :: — :: Content''',
  notes=['هذا المكوّن هو «عرض البيانات للقراءة فقط»: صفحات تفاصيل السجل تتكوّن من عدة بطاقات منه.'],
  preview='DCARD')
+
+C['exec'] = dict(name='العنصر التنفيذي', mco='MCO_ExecutiveElement', kind=BLOCK, figma='705:7522',
+ summary='صندوق قابل للطي باسم العنصر التنفيذي وزر انسدال على الطرف المقابل، وتحته عند الفتح بطاقات بيضاء بعنوان بشريط عمودي ووصف للقراءة فقط.',
+ inputs=[('Title', 'Text', 'اسم العنصر التنفيذي'), ('Items', 'List of MCO_ExecutiveItem', '{Title, Text}'), ('IsOpen', 'Boolean = True', 'القيمة الأولى لمتغير محلي')],
+ events=[('OnToggle', 'IsOpen (Boolean)')],
+ variants=[('مفتوح', 'IsOpen = True', '«executive element»'), ('مطوي', 'IsOpen = False', '«executive element collapsed» 709:7860')],
+ tree='''MCO_ExecutiveElement :: — :: Block · متغير محلي Open = IsOpen
+  HTML Element (section) :: "mco-exec" + If(Open, " is-open", "") + " " + ExtraClass :: aria-label = Title
+    Container :: mco-exec__head
+      HTML Element (h3) :: mco-exec__title
+        Expression :: — :: Value = Title
+      Button :: mco-exec__toggle :: OnClick → Open = not Open ثم OnToggle(Open) · aria-expanded = Open · aria-label = If(Open, "طي", "توسيع")
+        MCO_Icon :: — :: Name = "chevron-down" · Size = 16 · ExtraClass = If(Open, "mco-rot", "")
+    If :: — :: Open
+      List :: mco-exec__items :: Source = Items · role = "list"
+        HTML Element (article) :: mco-exec__item :: role = "listitem"
+          HTML Element (h4) :: mco-exec__item-title
+            Expression :: — :: Value = Items.Current.Title
+          HTML Element (p) :: mco-exec__item-text
+            Expression :: — :: Value = Items.Current.Text''',
+ notes=['في Figma هو نوع «executive element» من مكوّن «details card»، ويُستخدم في قسم «العناصر التنفيذية» بتفاصيل الهدف داخل البطاقة المنسدلة (MCO_SlideCard).',
+        'كل عنصر تنفيذي في صندوق مستقل، والصناديق تحت بعض بمسافة 16px (Container بكلاس mco-exec-group).',
+        'الوصف يُعرض كاملاً كتفاصيل وليس جدولاً، لأن النصوص قد تكون طويلة.',
+        'Structure جديدة: MCO_ExecutiveItem (Title · Text).'],
+ preview='EXEC')
 
 C['xtext'] = dict(name='النص القابل للتوسيع', mco='MCO_ExpandableText', kind=BLOCK, figma='424:8064',
  summary='نص طويل يظهر منه أول أسطره مع تلاشٍ تدريجي، وزر «عرض المزيد» يفتحه كاملاً.',

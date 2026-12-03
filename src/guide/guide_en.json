@@ -522,7 +522,16 @@
   "يوضع في خلية الإجراءات في Table بدل زر «عرض» وحده.": "Goes in the actions cell of a Table instead of a lone “View” button.",
   "أيقونة قبل نص الزر (لأزرار «إضافة …»)": "Icon before the button text (for “Add …” buttons)",
   "سهم «التالي» بعد النص للأزرار اللي تنقل لصفحة (عرض التقارير)": "“Next” arrow after the text, for buttons that open another page (View reports)",
-  "زر «إضافة …»: أيقونة add قبل النص. زر ينقل لصفحة ثانية مثل «عرض التقارير»: ShowCtaIcon = False وShowArrow = True.": "“Add …” button: add icon before the text. A button that opens another page, like “View reports”: ShowCtaIcon = False and ShowArrow = True."
+  "زر «إضافة …»: أيقونة add قبل النص. زر ينقل لصفحة ثانية مثل «عرض التقارير»: ShowCtaIcon = False وShowArrow = True.": "“Add …” button: add icon before the text. A button that opens another page, like “View reports”: ShowCtaIcon = False and ShowArrow = True.",
+  "Structure جديدة: MCO_ExecutiveItem (Title · Text).": "New Structure: MCO_ExecutiveItem (Title · Text).",
+  "اسم العنصر التنفيذي": "Executive element name",
+  "العنصر التنفيذي": "Executive element",
+  "الوصف يُعرض كاملاً كتفاصيل وليس جدولاً، لأن النصوص قد تكون طويلة.": "The description is shown in full as details, not as a table, because the texts can be long.",
+  "صندوق قابل للطي باسم العنصر التنفيذي وزر انسدال على الطرف المقابل، وتحته عند الفتح بطاقات بيضاء بعنوان بشريط عمودي ووصف للقراءة فقط.": "A collapsible box with the executive element name and a toggle button on the opposite side. When open, it shows white cards below, each with a title marked by a vertical bar and a read-only description.",
+  "في Figma هو نوع «executive element» من مكوّن «details card»، ويُستخدم في قسم «العناصر التنفيذية» بتفاصيل الهدف داخل البطاقة المنسدلة (MCO_SlideCard).": "In Figma it is the «executive element» variant of the «details card» component. It is used in the «Executive elements» section of the goal details inside the slide card (MCO_SlideCard).",
+  "مطوي": "Collapsed",
+  "مفتوح": "Open",
+  "كل عنصر تنفيذي في صندوق مستقل، والصناديق تحت بعض بمسافة 16px (Container بكلاس mco-exec-group).": "Each executive element sits in its own box; boxes stack with a 16px gap (Container with class mco-exec-group)."
  },
  "tree": {
   "Expression :: \"mco-icon mco-i-\" + Name + \" mco-size-\" + Size + If(IsFlipped, \" mco-flip\", \"\") + \" \" + ExtraClass :: Value = \"\" · aria-hidden = If(AriaLabel = \"\", \"true\", \"false\") · role = \"img\" و aria-label = AriaLabel عند وجوده": "Expression :: \"mco-icon mco-i-\" + Name + \" mco-size-\" + Size + If(IsFlipped, \" mco-flip\", \"\") + \" \" + ExtraClass :: Value = \"\" · aria-hidden = If(AriaLabel = \"\", \"true\", \"false\") · role = \"img\" and aria-label = AriaLabel when set",
@@ -633,6 +642,8 @@
   "Expression :: mco-kv__label :: Value = \"نوع البرنامج\"": "Expression :: mco-kv__label :: Value = \"Program type\"",
   "Expression :: mco-kv__label :: Value = \"هدف التواصل الاستراتيجي المرتبط\"": "Expression :: mco-kv__label :: Value = \"Linked strategic communication goal\"",
   "Expression :: — :: Value = \"عرض\"": "Expression :: — :: Value = \"View\"",
-  "MCO_Icon :: — :: Name = CtaIcon · Size = 20": "MCO_Icon :: — :: Name = CtaIcon · Size = 20"
+  "MCO_Icon :: — :: Name = CtaIcon · Size = 20": "MCO_Icon :: — :: Name = CtaIcon · Size = 20",
+  "Button :: mco-exec__toggle :: OnClick → Open = not Open ثم OnToggle(Open) · aria-expanded = Open · aria-label = If(Open, \"طي\", \"توسيع\")": "Button :: mco-exec__toggle :: OnClick → Open = not Open, then OnToggle(Open) · aria-expanded = Open · aria-label = If(Open, \"Collapse\", \"Expand\")",
+  "MCO_ExecutiveElement :: — :: Block · متغير محلي Open = IsOpen": "MCO_ExecutiveElement :: — :: Block · local variable Open = IsOpen"
  }
 }
