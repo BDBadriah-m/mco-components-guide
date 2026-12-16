@@ -51,6 +51,7 @@ def build(I):
     P['SIDEMENU2'] = '<div class="pv-row pv-top">%s%s</div>' % (side(False), side(True))
     P['SIDEONE'] = side(False)
 
+    INCOMPLETE = '<span class="mco-status mco-status--warning mco-status--small"><span class="mco-status__dot" aria-hidden="true"></span>غير مكتمل</span>'
     def field(icon, label, value):
         return ('<div class="mco-slide__field"><div class="mco-slide__tile">%s</div><div class="mco-slide__text"><span class="mco-slide__label">%s</span>'
                 '<span class="mco-slide__value">%s</span></div></div>') % (I(icon, 24), label, value)
@@ -101,7 +102,8 @@ def build(I):
         '<span class="pv-k">حقلان مع أدوات</span>', slide(two, procs()),
         '<span class="pv-k">حقل واحد</span>', slide(one, procs(False, False)),
         '<span class="pv-k">مع زر</span>', slide(two, '<button class="btn btn-mobile">%s<span>اضغط هنا</span>%s</button>' % (I('user', 20), I('arrow-left', 20)) + procs(False, False)),
-        '<span class="pv-k">مفتوحة (اضغط زر الانسدال في أي بطاقة)</span>', slide(two, procs(open_=True), True, dcard('أبرز عوامل النجاح', '<p class="mco-xtext__text">%s</p>' % short_txt) + dcard('بيانات الأطراف', persons))])
+        '<span class="pv-k">مفتوحة (اضغط زر الانسدال في أي بطاقة)</span>', slide(two, procs(open_=True), True, dcard('أبرز عوامل النجاح', '<p class="mco-xtext__text">%s</p>' % short_txt) + dcard('بيانات الأطراف', persons)),
+        '<span class="pv-k">غير مكتمل (IsIncomplete = True)</span>', slide(two.replace('<span class="mco-slide__label">اسم التصنيف</span>', '<div class="mco-slide__labelrow"><span class="mco-slide__label">اسم التصنيف</span>' + INCOMPLETE + '</div>', 1), procs())])
 
     P['ADDBANNER'] = ('<div class="pv-stack">' + ''.join(
         ('<div class="mco-addbanner"><div class="mco-addbanner__tile">%s</div><div class="mco-addbanner__content"><h3 class="mco-addbanner__title">%s</h3>'
@@ -198,6 +200,8 @@ def build(I):
         ifield_c('الدولة', 'بولندا', FLAG_PL), ifield_chip('تصنيف الزيارة', 'زيارة رسمية'), ifield('تاريخ بداية الزيارة', '23-06-2026'), ifield('تاريخ نهاية الزيارة', '26-06-2026'), ifield('مدة الزيارة', '4 أيام'), purpose)
     P['RECORD'] = '<div class="pv-stack"><span class="pv-k">افتراضي</span><article class="mco-record"><div class="mco-record__fields">%s%s%s%s</div>%s</article><span class="pv-k">زيارة (اضغط «عرض المزيد»)</span><article class="mco-record">%s%s</article></div>' % (
         ifield('تاريخ النشاط', '22-05-2026'), ifield('التصنيف الرئيسي', 'فئة نشاط'), ifield('التصنيف الفرعي', 'نشاط فرعي'), ifield('هدف التواصل الاستراتيجي المرتبط', 'هدف التواصل'), acts(True), visit, acts(False))
+    inc_visit = visit.replace('<div class="mco-ifield"><span class="mco-ifield__label">الدولة</span>', '<div class="mco-ifield"><div class="mco-ifield__head"><span class="mco-ifield__label">الدولة</span>' + '<span class="mco-status mco-status--warning mco-status--small"><span class="mco-status__dot" aria-hidden="true"></span>غير مكتمل</span></div>', 1)
+    P['RECORD'] = P['RECORD'][:-len('</div>')] + '<span class="pv-k">غير مكتمل (IsIncomplete = True)</span><article class="mco-record">%s%s</article></div>' % (inc_visit, acts(False))
     # 11.5 شريط الإضافة بزرّين
     two = ('<div class="mco-addbanner"><div class="mco-addbanner__tile">%s</div><div class="mco-addbanner__content"><h3 class="mco-addbanner__title">هل تريد إضافة هدف استراتيجي آخر؟</h3></div>'
            '<div class="mco-addbanner__actions"><button class="btn">%s<span>إعادة بملاحظات</span></button><button class="btn btn-primary">%s<span>قبول الطلب</span></button></div></div>') % (I('record-circle', 28), I('back-square', 20), I('verify', 20))
