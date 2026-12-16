@@ -525,7 +525,14 @@
   "مطوي": "Collapsed",
   "مفتوح": "Open",
   "كل عنصر تنفيذي في صندوق مستقل، والصناديق تحت بعض بمسافة 16px (Container بكلاس mco-exec-group).": "Each executive element sits in its own box; boxes stack with a 16px gap (Container with class mco-exec-group).",
-  "رقم أو تاريخ بارز مع عنوانه وأيقونة في مربع متدرّج، داخل أي لوحة أرقام.": "A prominent number or date with its label and an icon in a gradient square, inside any stats panel."
+  "رقم أو تاريخ بارز مع عنوانه وأيقونة في مربع متدرّج، داخل أي لوحة أرقام.": "A prominent number or date with its label and an icon in a gradient square, inside any stats panel.",
+  "True = وسم «غير مكتمل» بجانب العنوان (تمرّره MCO_RecordCard لأول حقل)": "True = an “Incomplete” badge beside the label (MCO_RecordCard passes it to the first field)",
+  "True = وسم «غير مكتمل» بجانب عنوان أول حقل (طلب محفوظ كمسودة وفيه حقول مطلوبة ناقصة)": "True = an “Incomplete” badge beside the first field’s label (request saved as a draft with required fields missing)",
+  "True = وسم «غير مكتمل» بجانب عنوان أول حقل (عنصر محفوظ كمسودة وفيه حقول مطلوبة ناقصة)": "True = an “Incomplete” badge beside the first field’s label (item saved as a draft with required fields missing)",
+  "حالة «غير مكتمل» (Figma: خاصية «غير مكتمل» في #TableField، ديسمبر 2026): تظهر لما يُحفظ الطلب كمسودة وفي السجل حقول مطلوبة ناقصة. الكارد ما يتغيّر غير الوسم بجانب عنوان أول حقل. في نوعي الزيارة والاستقبال أول حقل هو الدولة في ExtraFields، فمرّر ShowIncomplete = IsIncomplete لحقل الدولة نفسه.": "“Incomplete” state (Figma: the “غير مكتمل” property on #TableField, December 2026): shown when the request is saved as a draft and the record has missing required fields. Only the badge beside the first field’s label is added; the card itself does not change. In the visit and reception types the first field is the country in ExtraFields, so pass ShowIncomplete = IsIncomplete to that country field.",
+  "حالة «غير مكتمل» (Figma: خاصية «غير مكتمل» في card slider، ديسمبر 2026): تظهر لما يُحفظ الطلب كمسودة وفي العنصر حقول مطلوبة ناقصة. البطاقة ما تتغيّر غير الوسم بجانب عنوان أول حقل.": "“Incomplete” state (Figma: the “غير مكتمل” property on card slider, December 2026): shown when the request is saved as a draft and the item has missing required fields. Only the badge beside the first field’s label is added; the card itself does not change.",
+  "خاصية «غير مكتمل» في Figma": "The “غير مكتمل” property in Figma",
+  "غير مكتمل": "Incomplete"
  },
  "tree": {
   "Expression :: \"mco-icon mco-i-\" + Name + \" mco-size-\" + Size + If(IsFlipped, \" mco-flip\", \"\") + \" \" + ExtraClass :: Value = \"\" · aria-hidden = If(AriaLabel = \"\", \"true\", \"false\") · role = \"img\" و aria-label = AriaLabel عند وجوده": "Expression :: \"mco-icon mco-i-\" + Name + \" mco-size-\" + Size + If(IsFlipped, \" mco-flip\", \"\") + \" \" + ExtraClass :: Value = \"\" · aria-hidden = If(AriaLabel = \"\", \"true\", \"false\") · role = \"img\" and aria-label = AriaLabel when set",
@@ -638,6 +645,7 @@
   "Expression :: — :: Value = \"عرض\"": "Expression :: — :: Value = \"View\"",
   "MCO_Icon :: — :: Name = CtaIcon · Size = 20": "MCO_Icon :: — :: Name = CtaIcon · Size = 20",
   "Button :: mco-exec__toggle :: OnClick → Open = not Open ثم OnToggle(Open) · aria-expanded = Open · aria-label = If(Open, \"طي\", \"توسيع\")": "Button :: mco-exec__toggle :: OnClick → Open = not Open, then OnToggle(Open) · aria-expanded = Open · aria-label = If(Open, \"Collapse\", \"Expand\")",
-  "MCO_ExecutiveElement :: — :: Block · متغير محلي Open = IsOpen": "MCO_ExecutiveElement :: — :: Block · local variable Open = IsOpen"
+  "MCO_ExecutiveElement :: — :: Block · متغير محلي Open = IsOpen": "MCO_ExecutiveElement :: — :: Block · local variable Open = IsOpen",
+  "MCO_StatusBadge :: — :: Status = \"warning\" · Size = \"small\" · Label = \"غير مكتمل\"": "MCO_StatusBadge :: — :: Status = \"warning\" · Size = \"small\" · Label = \"Incomplete\""
  }
 }

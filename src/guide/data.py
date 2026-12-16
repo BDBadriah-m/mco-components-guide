@@ -688,7 +688,8 @@ C['empty'] = dict(name='الحالة الفارغة', mco='MCO_EmptyState', kind
 C['record'] = dict(name='بطاقة السجل', mco='MCO_RecordCard', kind=BLOCK, figma='673:7244',
  summary='سجل للقراءة بحقول MCO_InfoField متساوية العرض وحد متدرّج، وتحت فاصل زر عرض التفاصيل في بداية السطر وأزرار التعديل والحذف في نهايته. نوعا الزيارة والاستقبال يضيفان الدولة والتصنيف والغرض مع «عرض المزيد».',
  inputs=[('Fields', 'List of MCO_KeyValue', '{Key, Value}، من 2 إلى 5 حقول'), ('Purpose', 'Text', 'نص الغرض (زيارة أو استقبال)، بدون قيمة = بدون قسم الغرض'), ('PurposeLabel', 'Text = "الغرض من الزيارة"', ''),
-         ('ShowView', 'Boolean = True', 'False في نوعي الزيارة والاستقبال'), ('ShowEdit', 'Boolean = True', ''), ('ShowDelete', 'Boolean = True', '')],
+         ('ShowView', 'Boolean = True', 'False في نوعي الزيارة والاستقبال'), ('ShowEdit', 'Boolean = True', ''), ('ShowDelete', 'Boolean = True', ''),
+         ('IsIncomplete', 'Boolean = False', 'True = وسم «غير مكتمل» بجانب عنوان أول حقل (طلب محفوظ كمسودة وفيه حقول مطلوبة ناقصة)')],
  events=[('OnView', '—'), ('OnEdit', '—'), ('OnDelete', '—')],
  placeholders=[('ExtraFields', 'حقول خاصة قبل Fields: MCO_InfoField بـ Type = "country" أو "chip"')],
  tree='''MCO_RecordCard :: — :: Block · متغير محلي PurposeOpen = False
@@ -697,7 +698,7 @@ C['record'] = dict(name='بطاقة السجل', mco='MCO_RecordCard', kind=BLOC
       Container :: mco-record__fields
         Placeholder :: — :: ExtraFields
         List :: — :: Source = Fields
-          MCO_InfoField :: — :: Label = Fields.Current.Key · Value = Fields.Current.Value
+          MCO_InfoField :: — :: Label = Fields.Current.Key · Value = Fields.Current.Value · ShowIncomplete = IsIncomplete and Fields.CurrentRowNumber = 0
       If :: — :: Purpose <> ""
         Container :: "mco-record__purpose" + If(PurposeOpen, "", " is-clamped")
           Expression :: mco-ifield__label :: Value = PurposeLabel
@@ -723,7 +724,8 @@ C['record'] = dict(name='بطاقة السجل', mco='MCO_RecordCard', kind=BLOC
  notes=['محدّث من Figma («#TableField /)» 673:7244): حد 1.5px متدرّج من border-brand-subtle إلى border-focus، وفاصل الأزرار بلون border-brand-subtle.',
         'الأزرار داخل mco-record__actions تأخذ مقاس 36px وزوايا 7px تلقائياً: عرض التفاصيل في بداية السطر، والتعديل والحذف في نهايته.',
         'الغرض يظهر بسطرين ثم «عرض المزيد»؛ جرّب الضغط عليه في المعاينة.',
-        'الحقول تتوزع بالتساوي، وتلتف لسطر ثاني على الشاشات الصغيرة.'],
+        'الحقول تتوزع بالتساوي، وتلتف لسطر ثاني على الشاشات الصغيرة.',
+        'حالة «غير مكتمل» (Figma: خاصية «غير مكتمل» في #TableField، ديسمبر 2026): تظهر لما يُحفظ الطلب كمسودة وفي السجل حقول مطلوبة ناقصة. الكارد ما يتغيّر غير الوسم بجانب عنوان أول حقل. في نوعي الزيارة والاستقبال أول حقل هو الدولة في ExtraFields، فمرّر ShowIncomplete = IsIncomplete لحقل الدولة نفسه.'],
  preview='RECORD')
 
 # ───────────────────────── صفحة الخدمة (Sprint-1) ─────────────────────────
@@ -1037,11 +1039,12 @@ C['usercard'] = dict(name='بطاقة المستخدم', mco='MCO_UserCard', kin
 C['slide'] = dict(name='البطاقة المنسدلة', mco='MCO_SlideCard', kind=BLOCK, figma='424:7023',
  summary='بطاقة سجل بحقل أو حقلين بارزين وأدوات تعديل وحذف، وتنسدل لتعرض بطاقات التفاصيل تحتها.',
  inputs=[('Fields', 'List of MCO_SlideField', '{Label, Value, Icon}؛ الحقل الأول بمربع أيقونة داكن'), ('IsOpen', 'Boolean = False', 'القيمة الأولى لمتغير محلي'),
-         ('IsCollapsible', 'Boolean = True', 'False = بدون زر الانسدال («no procedures»)'), ('ShowEdit', 'Boolean = True', ''), ('ShowDelete', 'Boolean = True', '')],
+         ('IsCollapsible', 'Boolean = True', 'False = بدون زر الانسدال («no procedures»)'), ('ShowEdit', 'Boolean = True', ''), ('ShowDelete', 'Boolean = True', ''),
+         ('IsIncomplete', 'Boolean = False', 'True = وسم «غير مكتمل» بجانب عنوان أول حقل (عنصر محفوظ كمسودة وفيه حقول مطلوبة ناقصة)')],
  events=[('OnToggle', 'IsOpen (Boolean)'), ('OnEdit', '—'), ('OnDelete', '—')],
  placeholders=[('Actions', 'زر إضافي "btn btn-mobile" بارتفاع زر الانسدال (36px) («with button»)'), ('Content', 'بطاقات MCO_DetailsCard تظهر عند الانسدال')],
  variants=[('حقلان مع أدوات', 'ShowEdit و ShowDelete = True', '«tow field»'), ('حقل واحد', 'Fields فيه عنصر واحد · ShowEdit و ShowDelete = False', '«one field»'),
-           ('بدون أدوات', 'IsCollapsible = False', '«no procedures»'), ('مع زر', 'زر في Placeholder ‏Actions', '«with button»'), ('مفتوحة', 'IsOpen = True', '«slide details»')],
+           ('بدون أدوات', 'IsCollapsible = False', '«no procedures»'), ('مع زر', 'زر في Placeholder ‏Actions', '«with button»'), ('مفتوحة', 'IsOpen = True', '«slide details»'), ('غير مكتمل', 'IsIncomplete = True', 'خاصية «غير مكتمل» في Figma')],
  tree='''MCO_SlideCard :: — :: Block · متغير محلي Open = IsOpen
   Container :: "mco-slide" + If(Open, " is-open", "") + " " + ExtraClass
     Container :: mco-slide__head
@@ -1050,7 +1053,10 @@ C['slide'] = dict(name='البطاقة المنسدلة', mco='MCO_SlideCard', k
           Container :: mco-slide__tile
             MCO_Icon :: — :: Name = Fields.Current.Icon
           Container :: mco-slide__text
-            Expression :: mco-slide__label :: Value = Fields.Current.Label
+            Container :: mco-slide__labelrow
+              Expression :: mco-slide__label :: Value = Fields.Current.Label
+              If :: — :: IsIncomplete and Fields.CurrentRowNumber = 0
+                MCO_StatusBadge :: — :: Status = "warning" · Size = "small" · Label = "غير مكتمل"
             Expression :: mco-slide__value :: Value = Fields.Current.Value
       Container :: mco-slide__tools
         Placeholder :: — :: Actions
@@ -1069,7 +1075,8 @@ C['slide'] = dict(name='البطاقة المنسدلة', mco='MCO_SlideCard', k
     If :: — :: Open
       Container :: mco-slide__body
         Placeholder :: — :: Content''',
- notes=['اسم Figma «card slider»: هي بطاقة تنسدل للأسفل، وما فيها تمرير أفقي، فالاسم المقترح MCO_SlideCard.', 'Structure جديدة: MCO_SlideField (Label · Value · Icon).'],
+ notes=['اسم Figma «card slider»: هي بطاقة تنسدل للأسفل، وما فيها تمرير أفقي، فالاسم المقترح MCO_SlideCard.', 'Structure جديدة: MCO_SlideField (Label · Value · Icon).',
+        'حالة «غير مكتمل» (Figma: خاصية «غير مكتمل» في card slider، ديسمبر 2026): تظهر لما يُحفظ الطلب كمسودة وفي العنصر حقول مطلوبة ناقصة. البطاقة ما تتغيّر غير الوسم بجانب عنوان أول حقل.'],
  preview='SLIDE')
 
 C['dcard'] = dict(name='بطاقة التفاصيل', mco='MCO_DetailsCard', kind=BLOCK, figma='424:7542',
@@ -1270,10 +1277,16 @@ C['avatar'] = dict(name='الصورة الرمزية', mco='MCO_Avatar', kind=BL
 C['ifield'] = dict(name='حقل المعلومة', mco='MCO_InfoField', kind=BLOCK, figma='656:7158',
  summary='عنوان رمادي 16px وقيمة عريضة 20px بلون text-brand. أنواع: نص، أو دولة مع علمها، أو تصنيف كرقاقة. هو الحقل داخل بطاقة السجل.',
  inputs=[('Label', 'Text', ''), ('Value', 'Text', ''), ('Type', 'Text = "text"', 'text · country · chip'), ('FlagURL', 'Text', 'مع country'),
-         ('Style', 'Text = "default"', 'default · form: داخل نموذج بجانب حقول الإدخال (عنوان 20px عريض وقيمة 16px خفيفة)')],
+         ('Style', 'Text = "default"', 'default · form: داخل نموذج بجانب حقول الإدخال (عنوان 20px عريض وقيمة 16px خفيفة)'),
+         ('ShowIncomplete', 'Boolean = False', 'True = وسم «غير مكتمل» بجانب العنوان (تمرّره MCO_RecordCard لأول حقل)')],
  tree="""MCO_InfoField :: — :: Block
   Container :: "mco-ifield" + If(Style = "form", " mco-ifield--form", "") + " " + ExtraClass
-    Expression :: mco-ifield__label :: Value = Label
+    If :: — :: ShowIncomplete
+      Container :: mco-ifield__head
+        Expression :: mco-ifield__label :: Value = Label
+        MCO_StatusBadge :: — :: Status = "warning" · Size = "small" · Label = "غير مكتمل"
+    Else :: — ::
+      Expression :: mco-ifield__label :: Value = Label
     If :: — :: Type = "chip"
       Expression :: mco-ifield__chip :: Value = Value
     Else :: — ::
