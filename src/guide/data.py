@@ -6,7 +6,7 @@ OS, BLOCK, MIX = 'os', 'block', 'mix'
 
 SECTIONS = [
  {'id': 's1', 'title': 'المكونات الفردية', 'lead': 'العناصر الصغيرة اللي تُستخدم داخل أي شاشة أو Block: الأيقونات والأزرار والحقول وعناصر التنقل.', 'groups': [
-  {'title': 'الأساسيات', 'items': ['icon', 'status', 'tag', 'ctag', 'stat', 'avatar', 'ifield', 'datetile', 'fact']},
+  {'title': 'الأساسيات', 'items': ['icon', 'status', 'tag', 'ctag', 'stat', 'avatar', 'ifield', 'chiplist', 'datetile', 'fact']},
   {'title': 'الأزرار', 'items': ['button', 'herobtn']},
   {'title': 'حقول الإدخال والاختيار', 'items': ['textfield', 'dropdown', 'chips', 'checkbox', 'radio', 'switch', 'choicecard']},
   {'title': 'عناصر التنقل', 'items': ['tabs', 'maintabs', 'pagination', 'csteps', 'wizard']},
@@ -985,7 +985,7 @@ C['svccard'] = dict(name='بطاقة الخدمة', mco='MCO_ServiceCard', kind=
  notes=['بطاقتان جنب بعض: Container بكلاس mco-svcgrid (عمودان، وعمود واحد تحت 900px).', 'حالة المرور يرسمها الثيم على البطاقة كاملة، وIsDisabled يلغيها.', 'زر «إضافة …»: أيقونة add قبل النص. زر ينقل لصفحة ثانية مثل «عرض التقارير»: ShowCtaIcon = False وShowArrow = True.'],
  preview='SVCCARD')
 
-NEW = {'exec', 'tag', 'tactions', 'actrow', 'program', 'reportrow', 'svccard', 'planhero', 'herobtn', 'tchart', 'fsection', 'ifield', 'svchero', 'svcsteps', 'phase', 'svcpage', 'dialog', 'csteps', 'avatar', 'ifield', 'datetile', 'fact', 'cardhead', 'activity', 'file', 'dhead', 'loader', 'footer', 'fsection', 'empty', 'record', 'stat', 'maintabs', 'usercard', 'slide', 'dcard', 'xtext', 'gallery', 'person', 'addbanner'}
+NEW = {'chiplist', 'exec', 'tag', 'tactions', 'actrow', 'program', 'reportrow', 'svccard', 'planhero', 'herobtn', 'tchart', 'fsection', 'ifield', 'svchero', 'svcsteps', 'phase', 'svcpage', 'dialog', 'csteps', 'avatar', 'ifield', 'datetile', 'fact', 'cardhead', 'activity', 'file', 'dhead', 'loader', 'footer', 'fsection', 'empty', 'record', 'stat', 'maintabs', 'usercard', 'slide', 'dcard', 'xtext', 'gallery', 'person', 'addbanner'}
 
 C['stat'] = dict(name='بطاقة الرقم', mco='MCO_StatTile', kind=BLOCK, figma='467:12414',
  summary='رقم أو تاريخ بارز مع عنوانه وأيقونة في مربع متدرّج، داخل أي لوحة أرقام.',
@@ -1036,22 +1036,27 @@ C['usercard'] = dict(name='بطاقة المستخدم', mco='MCO_UserCard', kin
 
 C['slide'] = dict(name='البطاقة المنسدلة', mco='MCO_SlideCard', kind=BLOCK, figma='424:7023',
  summary='بطاقة سجل بحقل أو حقلين بارزين وأدوات تعديل وحذف، وتنسدل لتعرض بطاقات التفاصيل تحتها.',
- inputs=[('Fields', 'List of MCO_SlideField', '{Label, Value, Icon}؛ الحقل الأول بمربع أيقونة داكن'), ('IsOpen', 'Boolean = False', 'القيمة الأولى لمتغير محلي'),
-         ('IsCollapsible', 'Boolean = True', 'False = بدون زر الانسدال («no procedures»)'), ('ShowEdit', 'Boolean = True', ''), ('ShowDelete', 'Boolean = True', '')],
+ inputs=[('Fields', 'List of MCO_SlideField', '{Label, Value, Icon, Values}؛ الحقل الأول بمربع أيقونة داكن. Values للحقل متعدد الاختيار'), ('IsOpen', 'Boolean = False', 'القيمة الأولى لمتغير محلي'),
+         ('IsCollapsible', 'Boolean = True', 'False = بدون زر الانسدال («no procedures»)'), ('ShowEdit', 'Boolean = True', ''), ('ShowDelete', 'Boolean = True', ''),
+         ('HasChips', 'Boolean = False', 'True إذا فيه حقل متعدد الاختيار: الرأس يكبر مع عدد الشرائح')],
  events=[('OnToggle', 'IsOpen (Boolean)'), ('OnEdit', '—'), ('OnDelete', '—')],
  placeholders=[('Actions', 'زر إضافي "btn btn-mobile" بارتفاع زر الانسدال (36px) («with button»)'), ('Content', 'بطاقات MCO_DetailsCard تظهر عند الانسدال')],
  variants=[('حقلان مع أدوات', 'ShowEdit و ShowDelete = True', '«tow field»'), ('حقل واحد', 'Fields فيه عنصر واحد · ShowEdit و ShowDelete = False', '«one field»'),
-           ('بدون أدوات', 'IsCollapsible = False', '«no procedures»'), ('مع زر', 'زر في Placeholder ‏Actions', '«with button»'), ('مفتوحة', 'IsOpen = True', '«slide details»')],
+           ('بدون أدوات', 'IsCollapsible = False', '«no procedures»'), ('مع زر', 'زر في Placeholder ‏Actions', '«with button»'), ('مفتوحة', 'IsOpen = True', '«slide details»'),
+           ('حقل متعدد الاختيار', 'HasChips = True · Values في الحقل فيها أكثر من عنصر', '«tow field chips» 1260:8974 و«slide details chips» 1260:9059')],
  tree='''MCO_SlideCard :: — :: Block · متغير محلي Open = IsOpen
-  Container :: "mco-slide" + If(Open, " is-open", "") + " " + ExtraClass
+  Container :: "mco-slide" + If(Open, " is-open", "") + If(HasChips, " mco-slide--chips", "") + " " + ExtraClass
     Container :: mco-slide__head
       List :: mco-slide__fields :: Source = Fields
-        Container :: mco-slide__field
+        Container :: "mco-slide__field" + If(Fields.Current.Values.Length > 0, " mco-slide__field--chips", "")
           Container :: mco-slide__tile
             MCO_Icon :: — :: Name = Fields.Current.Icon
           Container :: mco-slide__text
             Expression :: mco-slide__label :: Value = Fields.Current.Label
-            Expression :: mco-slide__value :: Value = Fields.Current.Value
+            If :: — :: Fields.Current.Values.Length > 0
+              MCO_ChipList :: — :: Values = Fields.Current.Values · Tone = "tint"
+            Else :: — ::
+              Expression :: mco-slide__value :: Value = Fields.Current.Value
       Container :: mco-slide__tools
         Placeholder :: — :: Actions
         Container :: "mco-slide__procs" + If(not ShowEdit and not ShowDelete, " is-bare", "")
@@ -1069,7 +1074,7 @@ C['slide'] = dict(name='البطاقة المنسدلة', mco='MCO_SlideCard', k
     If :: — :: Open
       Container :: mco-slide__body
         Placeholder :: — :: Content''',
- notes=['اسم Figma «card slider»: هي بطاقة تنسدل للأسفل، وما فيها تمرير أفقي، فالاسم المقترح MCO_SlideCard.', 'Structure جديدة: MCO_SlideField (Label · Value · Icon).'],
+ notes=['اسم Figma «card slider»: هي بطاقة تنسدل للأسفل، وما فيها تمرير أفقي، فالاسم المقترح MCO_SlideCard.', 'Structure جديدة: MCO_SlideField (Label · Value · Icon · Values). Values قائمة Text، وتبقى فاضية للحقل بقيمة واحدة.', 'البطاقة المغلقة والمفتوحة تعرضان نفس الشرائح ونفس الأدوات، ويختلف اتجاه السهم فقط.'],
  preview='SLIDE')
 
 C['dcard'] = dict(name='بطاقة التفاصيل', mco='MCO_DetailsCard', kind=BLOCK, figma='424:7542',
@@ -1078,7 +1083,8 @@ C['dcard'] = dict(name='بطاقة التفاصيل', mco='MCO_DetailsCard', kin
  placeholders=[('Content', 'محتوى القسم (الجدول تحت)')],
  variants=[('نص قصير', 'Expression · Style Classes = "mco-xtext__text"', '«short text»'), ('نص طويل', 'MCO_ExpandableText', '«long text» مع «عرض المزيد»'),
            ('مؤشرات', 'MCO_InfoList · ExtraClass = "mco-info--lg"', '«indicators»'), ('جدول', 'ودجت Table', '«table»'),
-           ('صور', 'MCO_Gallery', '«media»'), ('أطراف', 'Container بكلاس mco-person-group فيه MCO_PersonCard', '«persona»')],
+           ('صور', 'MCO_Gallery', '«media»'), ('أطراف', 'Container بكلاس mco-person-group فيه MCO_PersonCard', '«persona»'),
+           ('حقول نص وشرائح', 'Container بكلاس mco-dcard__fields فيه MCO_InfoField', '«chips» 1252:9634')],
  tree='''MCO_DetailsCard :: — :: Block
   HTML Element (section) :: "mco-dcard " + ExtraClass
     HTML Element (h3) :: mco-dcard__title
@@ -1269,20 +1275,32 @@ C['avatar'] = dict(name='الصورة الرمزية', mco='MCO_Avatar', kind=BL
 
 C['ifield'] = dict(name='حقل المعلومة', mco='MCO_InfoField', kind=BLOCK, figma='656:7158',
  summary='عنوان رمادي 16px وقيمة عريضة 20px بلون text-brand. أنواع: نص، أو دولة مع علمها، أو تصنيف كرقاقة. هو الحقل داخل بطاقة السجل.',
- inputs=[('Label', 'Text', ''), ('Value', 'Text', ''), ('Type', 'Text = "text"', 'text · country · chip'), ('FlagURL', 'Text', 'مع country'),
+ inputs=[('Label', 'Text', ''), ('Value', 'Text', ''), ('Type', 'Text = "text"', 'text · country · chip · chips'), ('FlagURL', 'Text', 'مع country'), ('Values', 'List of Text', 'مع chips: كل الاختيارات'),
          ('Style', 'Text = "default"', 'default · form: داخل نموذج بجانب حقول الإدخال (عنوان 20px عريض وقيمة 16px خفيفة)')],
  tree="""MCO_InfoField :: — :: Block
-  Container :: "mco-ifield" + If(Style = "form", " mco-ifield--form", "") + " " + ExtraClass
+  Container :: "mco-ifield" + If(Style = "form", " mco-ifield--form", "") + If(Type = "chips", " mco-ifield--chips", "") + " " + ExtraClass
     Expression :: mco-ifield__label :: Value = Label
     If :: — :: Type = "chip"
       Expression :: mco-ifield__chip :: Value = Value
-    Else :: — ::
+    If :: — :: Type = "chips"
+      MCO_ChipList :: — :: Values = Values
+    If :: — :: Type = "text" or Type = "country"
       Container :: mco-ifield__value
         If :: — :: Type = "country"
           Image :: mco-ifield__flag :: URL = FlagURL · Alt = ""
         Expression :: — :: Value = Value""",
- notes=['Style = "form" (Figma «#Info Field» Type=Form 1032:8005): لقيمة للقراءة فقط داخل MCO_FormSection بجانب حقول الإدخال، مثل «الحد الأدنى للأهداف». مثاله في «بطاقة قسم النموذج».'],
+ notes=['Type = "chips" (Figma «#Info Field» Type=Chips 1252:8900): للحقل متعدد الاختيار، مثل النشاط الفرعي وتصنيفات الشرائح المستهدفة. تظهر كل الاختيارات دائماً.', 'Style = "form" (Figma «#Info Field» Type=Form 1032:8005): لقيمة للقراءة فقط داخل MCO_FormSection بجانب حقول الإدخال، مثل «الحد الأدنى للأهداف». مثاله في «بطاقة قسم النموذج».'],
  preview='IFIELD')
+
+C['chiplist'] = dict(name='شرائح الاختيارات المتعددة', mco='MCO_ChipList', kind=BLOCK, figma='1252:8891',
+ summary='قيم حقل متعدد الاختيار كشرائح للقراءة فقط: تظهر كلها دائماً وتنزل لسطر جديد عند الحاجة. تُستخدم داخل حقل المعلومة ورأس البطاقة المنسدلة.',
+ inputs=[('Values', 'List of Text', 'الاختيارات بالترتيب'), ('Tone', 'Text = "default"', 'default: داخل البطاقات البيضاء · tint: فوق رأس البطاقة المنسدلة الملوّن')],
+ variants=[('داخل بطاقة بيضاء', 'Tone = "default"', '«Type=Value»'), ('فوق رأس ملوّن', 'Tone = "tint"', '«Type=Value on tint»')],
+ tree="""MCO_ChipList :: — :: Block
+  List :: "mco-vchips" + If(Tone = "tint", " mco-vchips--tint", "") + " " + ExtraClass :: Source = Values
+    Expression :: mco-vchip :: Value = Values.Current""",
+ notes=['للعرض فقط وبدون زر إزالة. للإدخال استخدم «الاختيار المتعدد برقائق» (Dropdown Tags).', 'بدون «عرض أقل» أو «+N أخرى»: الصندوق يكبر مع عدد الاختيارات.'],
+ css=['mco-vchips', 'mco-vchip'], preview='CHIPLIST')
 
 C['datetile'] = dict(name='مربع التاريخ', mco='MCO_DateTile', kind=BLOCK, figma='718:7416',
  summary='مربع 64px يعرض التاريخ كتقويم: شريط الشهر بلون icon-brand-strong، ثم اليوم 22px عريض، ثم السنة.',

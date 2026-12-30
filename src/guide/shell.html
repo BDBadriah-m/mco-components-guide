@@ -230,6 +230,8 @@ body { background: var(--gd-ground); color: var(--gd-ink); font-family: var(--fo
   .build { padding: 20px 16px; } .notes { margin: 0 16px 18px; }
   .sh h2 { font-size: 26px; }
 }
+/* معاينة البطاقة المنسدلة: إخفاء المحتوى عند الطي (في OutSystems يتكفّل به If) */
+.mco-slide__body[hidden] { display: none; }
 </style>
 
 <div class="gd" dir="rtl">
