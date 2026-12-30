@@ -443,7 +443,9 @@
   "منظمات دولية": "International organizations",
   "مراكز فكر": "Think tanks",
   "حقل متعدد الاختيار — مغلقة": "Multi-choice field — collapsed",
-  "حقل متعدد الاختيار — مفتوحة": "Multi-choice field — open"
+  "حقل متعدد الاختيار — مفتوحة": "Multi-choice field — open",
+  "غير مكتمل": "Incomplete",
+  "غير مكتمل (IsIncomplete = True)": "Incomplete (IsIncomplete = True)"
  },
  "prefix": {
   "من أبرز التحديات والمخاطر المحتملة": "Key challenges and risks include: varying awareness across target segments, inaccurate information in some media channels, limited coordination between some related entities, and changes in the external environment that may affect the timing and priority of messages. Key challenges and risks include: varying awareness across target segments, inaccurate information in some media channels, limited coordination between some related entities, and changes in the external environment that may affect the timing and priority of messages. Key challenges and risks include: varying awareness across target segments, inaccurate information in some media channels, limited coordination between some related entities, and changes in the external environment that may affect the timing and priority of messages. Key challenges and risks include: varying awareness across target segments, inaccurate information in some media channels, limited coordination between some related entities, and changes in the external environment that may affect the timing and priority of messages. ",

@@ -2596,6 +2596,11 @@ button.mco-avatar { cursor: pointer; } button.mco-avatar:hover { background: var
 .mco-dcard__fields .mco-ifield { justify-content: flex-start; gap: var(--space-12); }
 .mco-dcard__fields .mco-ifield__value { font-size: 16px; line-height: 24px; color: var(--color-text-primary); }
 
+/* 11.29 حالة «غير مكتمل» (Figma: خاصية «غير مكتمل» في #TableField و card slider، ديسمبر 2026)
+   وسم MCO_StatusBadge (warning · small) بجانب عنوان أول حقل؛ البطاقة نفسها ما تتغيّر */
+.mco-ifield__head, .mco-slide__labelrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.mco-ifield__head .mco-status, .mco-slide__labelrow .mco-status { flex: none; }
+
 /* ===========================================================================
    10. دعم الإنجليزي (LTR)
    القاعدة: العربي يضيف OutSystems كلاس is-rtl على body، والإنجليزي بدونه.
