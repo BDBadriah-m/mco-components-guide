@@ -97,11 +97,30 @@ def build(I):
     P['GALLERY'] = gallery
     P['PERSON'] = persons
 
+    def vchips(vals, tint=False):
+        return '<div class="mco-vchips%s">%s</div>' % (' mco-vchips--tint' if tint else '', ''.join('<span class="mco-vchip">%s</span>' % v for v in vals))
+    def field_c(icon, label, vals):
+        return ('<div class="mco-slide__field mco-slide__field--chips"><div class="mco-slide__tile">%s</div><div class="mco-slide__text"><span class="mco-slide__label">%s</span>%s</div></div>') % (I(icon, 24), label, vchips(vals, True))
+    def if_t(l, v): return '<div class="mco-ifield"><span class="mco-ifield__label">%s</span><span class="mco-ifield__value">%s</span></div>' % (l, v)
+    def if_c(l, vals): return '<div class="mco-ifield mco-ifield--chips"><span class="mco-ifield__label">%s</span>%s</div>' % (l, vchips(vals))
+    fields_box = lambda *f: '<div class="mco-dcard__fields">%s</div>' % ''.join(f)
+    main_acts = ['برنامج التواصل الدولي', 'المؤتمرات الدولية', 'الاتفاقيات الثنائية', 'الزيارات الرسمية']
+    sub_acts = ['اجتماع ثنائي', 'منتدى دولي', 'توقيع اتفاقية', 'جولة ميدانية', 'ورشة عمل', 'مؤتمر صحفي']
+    goal_card = dcard('بيانات الهدف الفرعي', fields_box(if_t('وصف الهدف', 'النص الإرشادي'), if_t('الخصائص المرتبطة بتحقيق هذا الهدف', 'النص الإرشادي'), if_c('النشاط الفرعي', sub_acts)))
+    seg_card = dcard('الشرائح المستهدفة', fields_box(if_c('التصنيف الرئيسي للشرائح المستهدفة', ['شخصيات', 'منظمات', 'دول']), if_c('التصنيف الفرعي للشرائح المستهدفة', ['مسؤولون حكوميون', 'قادة أعمال', 'منظمات دولية', 'مراكز فكر'])))
+    P['DCARD'] = P['DCARD'][:-len('</div>')] + goal_card + '</div>'
+    P['CHIPLIST'] = '<div class="pv-stack"><span class="pv-k">Tone = default</span>%s<span class="pv-k">Tone = tint</span>%s</div>' % (vchips(sub_acts), vchips(main_acts, True))
+    chip_two = field('flag', 'اسم الهدف الفرعي', 'تعزيز العلاقات الدبلوماسية') + field_c('activity', 'النشاط الرئيسي', main_acts)
+    def slide_c(open_):
+        h = slide(chip_two, procs(open_=open_), open_, goal_card + seg_card).replace('class="mco-slide', 'class="mco-slide mco-slide--chips', 1)
+        return h if open_ else h[:-len('</div>')] + '<div class="mco-slide__body" hidden>%s</div></div>' % (goal_card + seg_card)
+
     P['SLIDE'] = '<div class="pv-stack">%s</div>' % ''.join([
         '<span class="pv-k">حقلان مع أدوات</span>', slide(two, procs()),
         '<span class="pv-k">حقل واحد</span>', slide(one, procs(False, False)),
         '<span class="pv-k">مع زر</span>', slide(two, '<button class="btn btn-mobile">%s<span>اضغط هنا</span>%s</button>' % (I('user', 20), I('arrow-left', 20)) + procs(False, False)),
-        '<span class="pv-k">مفتوحة (اضغط زر الانسدال في أي بطاقة)</span>', slide(two, procs(open_=True), True, dcard('أبرز عوامل النجاح', '<p class="mco-xtext__text">%s</p>' % short_txt) + dcard('بيانات الأطراف', persons))])
+        '<span class="pv-k">مفتوحة (اضغط زر الانسدال في أي بطاقة)</span>', slide(two, procs(open_=True), True, dcard('أبرز عوامل النجاح', '<p class="mco-xtext__text">%s</p>' % short_txt) + dcard('بيانات الأطراف', persons)),
+        '<span class="pv-k">حقل متعدد الاختيار — مغلقة</span>', slide_c(False), '<span class="pv-k">حقل متعدد الاختيار — مفتوحة</span>', slide_c(True)])
 
     P['ADDBANNER'] = ('<div class="pv-stack">' + ''.join(
         ('<div class="mco-addbanner"><div class="mco-addbanner__tile">%s</div><div class="mco-addbanner__content"><h3 class="mco-addbanner__title">%s</h3>'
@@ -188,6 +207,7 @@ def build(I):
     ifield_c = lambda l, v, f: '<div class="mco-ifield"><span class="mco-ifield__label">%s</span><span class="mco-ifield__value"><img class="mco-ifield__flag" src="%s" alt="">%s</span></div>' % (l, f, v)
     ifield_chip = lambda l, v: '<div class="mco-ifield"><span class="mco-ifield__label">%s</span><span class="mco-ifield__chip">%s</span></div>' % (l, v)
     P['IFIELD'] = '<div class="pv-row" style="gap:48px">%s%s%s</div>' % (ifield('عنوان الحقل', 'قيمة الحقل'), ifield_c('الدولة', 'المملكة العربية السعودية', FLAG_SA), ifield_chip('تصنيف الزيارة', 'زيارة رسمية'))
+    P['IFIELD'] = P['IFIELD'][:-len('</div>')] + if_c('النشاط الفرعي', sub_acts[:3]) + '</div>'
     # 11.3 بطاقة السجل (تحديث)
     acts = lambda view: ('<div class="mco-record__actions">%s<div class="mco-record__tools"><button type="button" class="btn btn-tertiary">%s<span>تعديل</span></button>'
                          '<button type="button" class="btn btn-tertiary btn-destructive">%s<span>حذف</span></button></div></div>') % (
