@@ -842,11 +842,35 @@ button.mco-avatar { cursor: pointer; } button.mco-avatar:hover { background: var
 .mco-exec-group { display: flex; flex-direction: column; gap: var(--space-16); }
 @media (max-width: 900px) { .mco-exec__item { padding: var(--space-16); } }
 
-/* 11.28 حالة «غير مكتمل» (Figma: خاصية «غير مكتمل» في #TableField و card slider، ديسمبر 2026)
+/* 11.28 شرائح الاختيارات المتعددة — MCO_ChipList («Chip / شريحة اختيار» 1252:8891): للعرض فقط، وتظهر كل الاختيارات دائماً
+   (بدون «عرض أقل»). للإدخال يُستخدم Dropdown Tags. */
+.mco-vchips { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--space-8); min-width: 0; margin: 0; padding: 0; }
+.mco-vchip { display: inline-flex; align-items: center; box-sizing: border-box; max-width: 100%; min-height: 32px; padding: 3px 11px; border: 1px solid transparent; border-radius: var(--radius-sm); background: var(--color-bg-brand-subtle); font-size: 16px; line-height: 24px; font-weight: 400; color: var(--color-text-primary); overflow-wrap: break-word; }
+/* Tone = tint: فوق رأس البطاقة المنسدلة الملوّن */
+.mco-vchips--tint .mco-vchip { border-color: var(--color-border-brand-subtle); background: var(--color-bg-surface); font-weight: 700; color: var(--color-text-brand); }
+/* حقل المعلومة بأكثر من اختيار — «#Info Field» Type=Chips (1252:8900) */
+.mco-ifield--chips { justify-content: flex-start; gap: var(--space-12); }
+/* البطاقة المنسدلة بشرائح في الرأس — «card slider» tow field chips (1260:8974) و slide details chips (1260:9059): يكبر الرأس مع عدد الاختيارات */
+.mco-slide--chips .mco-slide__head { align-items: flex-start; }
+.mco-slide--chips .mco-slide__fields { flex: 1; align-items: flex-start; }
+.mco-slide--chips .mco-slide__field { align-items: flex-start; min-width: 0; }
+.mco-slide--chips .mco-slide__field--chips { flex: 1 1 320px; }
+.mco-slide--chips .mco-slide__field--chips .mco-slide__text { gap: var(--space-8); }
+@media (max-width: 768px) {
+  .mco-slide--chips .mco-slide__head { flex-wrap: wrap; }
+  .mco-slide--chips .mco-slide__fields { flex: 1 1 100%; }
+  .mco-slide--chips .mco-slide__field, .mco-slide--chips .mco-slide__field--chips { flex: 1 1 100%; }
+  .mco-slide--chips .mco-slide__tools { margin-inline-start: auto; }
+}
+/* صندوق حقول داخل بطاقة التفاصيل: نص وشرائح جنب بعض — «details card» chips (1252:9634) */
+.mco-dcard__fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr)); align-items: start; gap: var(--space-24) var(--space-32); padding: var(--space-16) var(--space-24); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); }
+.mco-dcard__fields .mco-ifield { justify-content: flex-start; gap: var(--space-12); }
+.mco-dcard__fields .mco-ifield__value { font-size: 16px; line-height: 24px; color: var(--color-text-primary); }
+
+/* 11.29 حالة «غير مكتمل» (Figma: خاصية «غير مكتمل» في #TableField و card slider، ديسمبر 2026)
    وسم MCO_StatusBadge (warning · small) بجانب عنوان أول حقل؛ البطاقة نفسها ما تتغيّر */
 .mco-ifield__head, .mco-slide__labelrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
 .mco-ifield__head .mco-status, .mco-slide__labelrow .mco-status { flex: none; }
-
 
 /* ===========================================================================
    10. دعم الإنجليزي (LTR)
